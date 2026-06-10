@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berlin Pool — Table Reservation</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo.png">
+    <link rel="apple-touch-icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="reservasi.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="Navigasi utama">
+    <a href="../index.html" class="nav-back" aria-label="Kembali ke halaman utama">
+      <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+        <path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Kembali
+    </a>
+    <div class="nav-title" aria-label="Berlin Pool &amp; Bistro - Table Reservation">
+      <span class="nav-title-main">Berlin Pool &amp; Bistro</span>
+      <span class="nav-title-sub">Table Reservation</span>
+    </div>
+    <div class="nav-right">
+      <div id="cashierNavArea">
+        <button class="btn-cashier" id="openLoginBtn" aria-label="Buka panel kasir">
+          <svg viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM1 10h22M8 21h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Kasir Panel
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="header-bg" aria-hidden="true"></div>
+      <div class="header-content">
+        <p class="eyebrow">Table Reservation</p>
+        <h1 class="header-title">Pesan <em>Meja</em> Anda</h1>
+        <p class="header-desc">Pilih meja yang tersedia dan isi form reservasi. Kasir akan mengkonfirmasi booking Anda.</p>
+      </div>
+    </div>
+
+    <!-- TABLE STATUS -->
+    <div class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Ketersediaan Meja</p>
+          <h2 class="section-title">Pilih <em>Meja</em></h2>
+          <p class="section-sub">Klik meja yang tersedia (hijau) untuk langsung mengisi form reservasi.</p>
+        </div>
+
+        <div class="legend" role="list" aria-label="Keterangan status meja">
+          <div class="legend-item" role="listitem"><div class="legend-dot available" aria-hidden="true"></div><span>Tersedia</span></div>
+          <div class="legend-item" role="listitem"><div class="legend-dot pending" aria-hidden="true"></div><span>Menunggu Konfirmasi</span></div>
+          <div class="legend-item" role="listitem"><div class="legend-dot booked" aria-hidden="true"></div><span>Terisi / Sedang Bermain</span></div>
+        </div>
+
+        <div class="zone-header">
+          <div class="zone-label"><span class="zone-dot ns" aria-hidden="true"></span>Lantai 1 — Xinjue Table</div>
+        </div>
+        <div class="tables-grid" id="tablesGridL1" role="list" aria-label="Meja lantai 1"></div>
+
+        <div class="zone-header" style="margin-top:32px">
+          <div class="zone-label"><span class="zone-dot sm" aria-hidden="true"></span>Lantai 2 — Predator &amp; A+ Billiard Table</div>
+        </div>
+        <div class="tables-grid" id="tablesGridL2" role="list" aria-label="Meja lantai 2"></div>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div class="section form-section" id="bookingSection">
+      <div class="container">
+        <div class="form-container">
+          <div class="form-header">
+            <p class="section-eyebrow">Formulir Reservasi</p>
+            <h2 class="section-title">Isi Data <em>Booking</em></h2>
+          </div>
+
+          <form id="bookingForm" class="booking-form" autocomplete="off" novalidate>
+
+            <!-- Row 1: Nama + Meja -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="guestName">Nama Pemesan *</label>
+                <input type="text" id="guestName" name="guestName" class="form-input"
+                  placeholder="Masukkan nama lengkap" required
+                  maxlength="100" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tableNumber">Nomor Meja *</label>
+                <div class="select-wrapper">
+                  <select id="tableNumber" name="tableNumber" class="form-input form-select" required aria-required="true">
+                    <option value="">Pilih meja...</option>
+                  </select>
+                  <svg class="select-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Waktu + WA -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="bookingTime">Waktu Booking *</label>
+                <input type="datetime-local" id="bookingTime" name="bookingTime"
+                  class="form-input" required aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="waNumber">Nomor WhatsApp *</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix" aria-hidden="true">+62</span>
+                  <input type="tel" id="waNumber" name="waNumber"
+                    class="form-input input-with-prefix"
+                    placeholder="812-XXXX-XXXX" required aria-required="true"
+                    aria-label="Nomor WhatsApp tanpa kode negara"
+                    maxlength="15" autocomplete="tel-national" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: Durasi bermain (Estimasi Waktu) -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="duration">Estimasi Waktu (Durasi) *</label>
+                <div class="select-wrapper">
+                  <select id="duration" name="duration" class="form-input form-select" required aria-required="true">
+                    <option value="">Pilih durasi bermain...</option>
+                    <option value="1">1 Jam</option>
+                    <option value="2">2 Jam</option>
+                    <option value="3">3 Jam</option>
+                    <option value="4">4 Jam</option>
+                    <option value="5">Loss Table</option>
+                  </select>
+                  <svg class="select-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="form-group" aria-hidden="true">
+                <!-- Spacer kosong untuk menjaga kestabilan grid layout -->
+              </div>
+            </div>
+
+            <!-- Catatan -->
+            <div class="form-group">
+              <label class="form-label" for="notes">Catatan (Opsional)</label>
+              <textarea id="notes" name="notes" class="form-input form-textarea"
+                placeholder="Permintaan khusus, dll..."
+                rows="3" maxlength="250"></textarea>
+              <div class="char-counter">
+                <span id="notesCount" aria-live="polite">0</span>/250
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="clearFormBtn">Reset</button>
+              <button type="submit" class="btn-submit" id="submitBtn">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Booking Sekarang
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ LOGIN MODAL ═══ -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal modal--login">
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow">Akses Terbatas</p>
+          <h3 class="modal-title" id="loginModalTitle">Login <em>Kasir</em></h3>
+        </div>
+        <button class="modal-close" id="closeLoginBtn" aria-label="Tutup modal login">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Masukkan username dan password untuk mengakses panel manajemen meja.</p>
+        <div class="login-form">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" class="form-input"
+              placeholder="Masukkan username" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" class="form-input"
+                placeholder="Masukkan password" autocomplete="current-password" />
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Tampilkan atau sembunyikan password">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="login-error" id="loginError" role="alert" aria-live="assertive"></div>
+          <button class="btn-submit login-submit" id="loginSubmitBtn">Masuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CASHIER MODAL ═══ -->
+  <div class="modal-overlay" id="cashierModal" role="dialog" aria-modal="true" aria-labelledby="cashierModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow" id="cashierWelcome">Panel Kasir</p>
+          <h3 class="modal-title" id="cashierModalTitle">Manajemen <em>Meja</em></h3>
+        </div>
+        <div class="modal-header-actions">
+          <button class="btn-manage-accounts" id="openAccountsBtn" style="display:none" aria-label="Kelola akun kasir">Kelola Akun</button>
+          <button class="modal-close" id="closeCashierBtn" aria-label="Tutup panel kasir">&#10005;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- Tab Navigation -->
+        <div class="cashier-tabs" role="tablist" aria-label="Panel kasir">
+          <button class="cashier-tab active" id="tabMeja" role="tab" aria-selected="true" aria-controls="panelMeja">
+            Kelola Meja
+          </button>
+          <button class="cashier-tab" id="tabReservasi" role="tab" aria-selected="false" aria-controls="panelReservasi">
+            Reservasi Pending
+            <span class="tab-badge" id="pendingBadge" style="display:none">0</span>
+          </button>
+          <button class="cashier-tab" id="tabHistory" role="tab" aria-selected="false" aria-controls="panelHistory">
+            History Hari Ini
+          </button>
+        </div>
+
+        <!-- Panel: Kelola Meja -->
+        <div class="cashier-panel" id="panelMeja" role="tabpanel" aria-labelledby="tabMeja">
+          <p class="modal-desc">Klik meja untuk mengubah statusnya. Tekan Simpan untuk mengaktifkan perubahan.</p>
+          <div class="cashier-zones">
+            <div class="cashier-zone-label">Lantai 1 — Xinjue Table</div>
+            <div class="cashier-grid" id="cashierGridL1" role="list" aria-label="Status meja lantai 1"></div>
+            <div class="cashier-zone-label" style="margin-top:24px">Lantai 2 — Predator &amp; A+ Billiard Table</div>
+            <div class="cashier-grid" id="cashierGridL2" role="list" aria-label="Status meja lantai 2"></div>
+          </div>
+          <div class="cashier-actions">
+            <button class="btn-secondary" id="logoutCashierBtn">Logout</button>
+            <button class="btn-secondary" id="resetAllBtn">Reset Semua</button>
+            <button class="btn-submit" id="saveCashierBtn">Simpan Status</button>
+          </div>
+        </div>
+
+        <!-- Panel: Reservasi Pending -->
+        <div class="cashier-panel" id="panelReservasi" role="tabpanel" aria-labelledby="tabReservasi" style="display:none">
+          <p class="modal-desc">Konfirmasi atau tolak reservasi dari pelanggan di bawah ini.</p>
+          <div class="reservasi-list" id="reservasiList" aria-live="polite">
+            <p style="color:var(--white-mute);font-size:13px;padding:20px 0;text-align:center">Memuat data reservasi...</p>
+          </div>
+          <div class="cashier-actions">
+            <button class="btn-secondary" id="logoutCashierBtn2">Logout</button>
+            <button class="btn-secondary" id="refreshReservasiBtn">&#8635; Refresh</button>
+          </div>
+        </div>
+
+        <!-- Panel: History Hari Ini -->
+        <div class="cashier-panel" id="panelHistory" role="tabpanel" aria-labelledby="tabHistory" style="display:none">
+          <p class="modal-desc">Semua booking yang masuk hari ini — diterima, ditolak, maupun kadaluarsa.</p>
+          <div class="reservasi-list" id="historyList" aria-live="polite">
+            <p style="color:var(--white-mute);font-size:13px;padding:20px 0;text-align:center">Buka tab ini untuk memuat history.</p>
+          </div>
+          <div class="cashier-actions">
+            <button class="btn-secondary" id="logoutCashierBtn3">Logout</button>
+            <button class="btn-secondary" id="refreshHistoryBtn">&#8635; Refresh</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ACCOUNT MANAGEMENT MODAL ═══ -->
+  <div class="modal-overlay" id="accountsModal" role="dialog" aria-modal="true" aria-labelledby="accountsModalTitle">
+    <div class="modal modal--accounts">
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow">Admin Only</p>
+          <h3 class="modal-title" id="accountsModalTitle">Kelola <em>Akun Kasir</em></h3>
+        </div>
+        <button class="modal-close" id="closeAccountsBtn" aria-label="Tutup kelola akun">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="accounts-list" id="accountsList" aria-live="polite"></div>
+        <div class="add-account-section">
+          <p class="section-eyebrow" style="margin-bottom:16px">Tambah Akun Baru</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="newUsername">Username</label>
+              <input type="text" id="newUsername" class="form-input" placeholder="username" maxlength="50" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">Password</label>
+              <input type="password" id="newPassword" class="form-input" placeholder="min. 6 karakter" autocomplete="new-password" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="newName">Nama Lengkap</label>
+              <input type="text" id="newName" class="form-input" placeholder="Nama kasir" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newRole">Role</label>
+              <div class="select-wrapper">
+                <!-- FIX: hanya 2 role sesuai diskusi — supervisor dihapus -->
+                <select id="newRole" class="form-input form-select">
+                  <option value="kasir">Kasir</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <svg class="select-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:right;margin-top:16px">
+            <button class="btn-submit" id="addAccountBtn">Tambah Akun</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SUCCESS MODAL ═══ -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal modal--success">
+      <div class="success-icon" aria-hidden="true">&#10003;</div>
+      <h3 class="modal-title" id="successModalTitle" style="text-align:center">Booking <em>Terkirim!</em></h3>
+
+      <!-- Step 1: Kode Referensi -->
+      <div class="booking-ref-box" id="bookingRefBox" style="display:none">
+        <span class="booking-ref-label">Kode Referensi Booking Anda</span>
+        <span class="booking-ref-code" id="bookingRefCode"></span>
+      </div>
+
+      <!-- Step 2: Instruksi kirim WA -->
+      <div class="wa-confirm-section" id="waConfirmSection" style="display:none">
+        <p class="wa-confirm-title">Langkah Selanjutnya</p>
+        <p class="wa-confirm-desc">Konfirmasi booking Anda ke admin dengan menekan tombol di bawah. WhatsApp akan terbuka dengan pesan yang sudah siap dikirim.</p>
+        <button class="btn-wa-send" id="sendWaBtn" aria-label="Kirim konfirmasi via WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L0 24l6.335-1.511A11.945 11.945 0 0 0 12 24c6.626 0 12-5.373 12-12S18.626 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.374l-.36-.214-3.728.888.928-3.621-.234-.372A9.816 9.816 0 0 1 2.182 12C2.182 6.579 6.579 2.182 12 2.182S21.818 6.579 21.818 12 17.421 21.818 12 21.818z"/>
+          </svg>
+          Kirim Konfirmasi ke Admin
+        </button>
+        <p class="wa-retry-note" id="bookingWaNote" style="display:none">
+          WhatsApp tidak terbuka otomatis? <button class="btn-link" id="retryWaBtn">Klik di sini</button>
+        </p>
+      </div>
+
+      <div style="text-align:center;margin-top:24px">
+        <button class="btn-submit" id="closeSuccessBtn">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="reservasi.js"></script>
+</body>
+</html>

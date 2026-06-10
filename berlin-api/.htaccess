@@ -1,0 +1,12 @@
+# .htaccess — URL routing untuk Apache (Hostinger)
+# Letakkan file ini di folder root API (berlin-api/)
+
+RewriteEngine On
+RewriteBase /berlin-api/
+
+# Jangan rewrite file/folder yang sudah ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route semua request ke index.php utama
+RewriteRule ^(.*)$ index.php [QSA,L]

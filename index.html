@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berlin Pool & Bistro</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const slides = document.querySelectorAll('.slide');
+
+    let current = 0;
+
+    setInterval(() => {
+
+        slides[current].classList.remove('active');
+
+        current++;
+
+        if (current >= slides.length) {
+            current = 0;
+        }
+
+        slides[current].classList.add('active');
+
+    }, 5000);
+});
+</script>
+<body>
+
+  <!-- ============================================================
+    NAVBAR
+    Logo: ../assets/Logo Landscape.png
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <a href="#home" data-page="home" class="logo-link">
+        <img src="../assets/Logo Landscape.png" alt="Berlin Pool & Bistro" class="nav-logo-img" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="#home"     class="nav-link active" data-page="home">Home</a>
+      <a href="#facility" class="nav-link"        data-page="facility">Facility</a>
+      <a href="#journey"  class="nav-link"        data-page="journey">Journey</a>
+      <a href="../reservasi/reservasi.html" class="nav-link nav-link--reserve">Reservasi</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"     class="mobile-link" data-page="home">Home</a>
+    <a href="#facility" class="mobile-link" data-page="facility">Facility</a>
+    <a href="#journey"  class="mobile-link" data-page="journey">Journey</a>
+    <a href="../reservasi/reservasi.html" class="mobile-link mobile-link--reserve">Reservasi</a>
+  </div>
+
+  <!-- ======================== HOME PAGE ======================== -->
+  <section class="page" id="home">
+
+    <div class="hero">
+    <div class="hero-slider"> 
+        <div class="slide active"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+    </div>
+
+      <div class="hero-bg"><div class="hero-grain"></div><div class="hero-lines"></div></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Est. 2024 · Pontianak</p>
+        <h1 class="hero-title">
+          <span class="line italic">BERLIN POOL & BISTRO.</span>
+        </h1>
+        <p class="hero-desc">Tempat berkelas untuk semua kalangan — dari pemain santai hingga kompetitor serius. Nikmati permainan, cita rasa, dan suasana yang tak terlupakan.</p>
+        <div class="hero-cta">
+          <a href="#facility" class="btn-primary nav-link" data-page="facility">Explore Facility</a>
+          <a href="#contact"  class="btn-ghost">Find Us</a>
+        </div>
+      </div>
+      <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left">
+            <p class="section-eyebrow">About Berlin</p>
+            <h2 class="section-title">Lebih dari Sekadar<br /><em>Meja Billiard</em></h2>
+          </div>
+          <div class="about-right">
+            <p class="about-body">Berlin Pool & Bistro hadir sebagai destinasi hiburan premium yang memadukan keseruan billiard dengan pengalaman kuliner berkelas. Kami percaya bahwa bermain billiard bukan sekadar olahraga — melainkan sebuah gaya hidup.</p>
+            <p class="about-body">Dengan desain interior yang elegan, fasilitas kelas dunia, dan suasana yang nyaman, Berlin menjadi tempat terbaik untuk bersantai, bersosialisasi, dan mengasah kemampuan Anda.</p>
+            <div class="about-stats">
+              <div class="stat-item"><span class="stat-num">25+</span><span class="stat-label">Premium Tables</span></div>
+              <div class="stat-item"><span class="stat-num">1+</span><span class="stat-label">Years Running</span></div>
+              <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Exclusive Zones</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONES
+      Foto: ../assets/zone-nonsmoking.jpg  dan  ../assets/zone-smoking.jpg
+      Ganti nama file sesuai nama foto
+    -->
+    <div class="section zones-section">
+      <div class="container">
+        <p class="section-eyebrow center">Our Zones</p>
+        <h2 class="section-title center">Ramah untuk<br /><em>Semua Kalangan</em></h2>
+        <div class="zones-grid">
+
+          <div class="zone-card" style="--zone-bg: url(../assets/zone-nonsmoking.webp)">
+            <div class="zone-card-bg"></div>
+            <div class="zone-card-content">
+              <div class="zone-icon">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5"/><path d="M16 28h16M24 20v-6M18 22l-4-4M30 22l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <h3 class="zone-title">Non-Smoking Area</h3>
+              <p class="zone-desc">Zona bebas asap rokok yang nyaman untuk keluarga, wanita, dan siapa saja yang menginginkan udara segar saat bermain. Dilengkapi sistem ventilasi premium.</p>
+              <div class="zone-tag">Family Friendly</div>
+            </div>
+          </div>
+
+          <div class="zone-card" style="--zone-bg: url(../assets/zone-smoking.jpg)">
+            <div class="zone-card-bg"></div>
+            <div class="zone-card-content">
+              <div class="zone-icon">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5"/><path d="M20 34c0-4 6-6 6-12M26 34c0-4 6-6 6-12M14 34c0-4 6-6 6-12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 38h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <h3 class="zone-title">Smoking Area</h3>
+              <p class="zone-desc">Area khusus perokok yang tetap elegan dan nyaman. Dilengkapi exhaust system canggih dan furnitur premium untuk pengalaman bermain terbaik.</p>
+              <div class="zone-tag">Adult Lounge</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU
+      Foto: ../assets/menu-beverages.jpg  dst.
+      Ganti nama file sesuai foto
+    -->
+    <div class="section menu-section">
+      <div class="container">
+        <p class="section-eyebrow center">Bistro Menu</p>
+        <h2 class="section-title center">Pilihan Menu<br /><em>Yang Variatif</em></h2>
+        <div class="menu-grid">
+
+          <div class="menu-card" style="--menu-bg: url(../assets/menu-beverages.webp)">
+            <div class="menu-card-bg"></div>
+            <div class="menu-card-content">
+              <h4 class="menu-name">Beverages</h4>
+              <p class="menu-desc">Berlin Coffee, Americano, dan Flavour Coffee pilihan</p>
+              <div class="menu-divider"></div>
+              <p class="menu-range">Mulai dari Rp 18.000</p>
+            </div>
+          </div>
+
+          <div class="menu-card" style="--menu-bg: url(../assets/menu-maincourse.webp)">
+            <div class="menu-card-bg"></div>
+            <div class="menu-card-content">
+              <h4 class="menu-name">Main Course</h4>
+              <p class="menu-desc">Nasi Goreng Berlin, Nasi Lemak Berlin, Kwetiaw Seafood dan berbagai hidangan berat lainnya</p>
+              <div class="menu-divider"></div>
+              <p class="menu-range">Mulai dari Rp 20.000</p>
+            </div>
+          </div>
+
+          <div class="menu-card" style="--menu-bg: url(../assets/menu-snacks.webp)">
+            <div class="menu-card-bg"></div>
+            <div class="menu-card-content">
+              <h4 class="menu-name">Snacks &amp; Bites</h4>
+              <p class="menu-desc">Snack Plater, Chicken Pop, Pisang Srikaya Pandan, dan berbagai finger food untuk menemani permainan</p>
+              <div class="menu-divider"></div>
+              <p class="menu-range">Mulai dari Rp 20.000</p>
+            </div>
+          </div>
+
+          <div class="menu-card" style="--menu-bg: url(../assets/menu-desserts.webp)">
+            <div class="menu-card-bg"></div>
+            <div class="menu-card-content">
+              <h4 class="menu-name">Desserts & Mocktails</h4>
+              <p class="menu-desc">Es Nona Berlin, Love Berries, Passionate Tea dan Desserts lainnya</p>
+              <div class="menu-divider"></div>
+              <p class="menu-range">Mulai dari Rp 25.000</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <p class="section-eyebrow">Find Us</p>
+            <h2 class="section-title">Kunjungi<br /><em>Berlin</em></h2>
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div>
+                  <p class="contact-label">Alamat</p>
+                  <p class="contact-value">Jl. S. Parman No. 2, Pontianak,<br/>Kalimantan Barat</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div>
+                  <p class="contact-label">WhatsApp</p>
+                  <p class="contact-value">+62 878-6940-7756</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                </div>
+                <div>
+                  <p class="contact-label">Instagram</p>
+                  <p class="contact-value">@billiard.berlin</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="contact-label">Jam Operasional</p>
+                  <p class="contact-value">Minggu - Kamis · 12.00 – 02.00 WIB</p>
+                  <p class="contact-value">Jumat - Sabtu · 12.00 – 03.00 WIB</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-right">
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.0271685898823!2d109.32536827496565!3d-0.021880299999997373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d5923978a3b5f%3A0x1!2sJl.%20S.%20Parman%20No.2%2C%20Pontianak%2C%20Kalimantan%20Barat!5e0!3m2!1sid!2sid!4v1700000000001"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-tagline">#asalmaumainyak.</p>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">2024 Berlin Pool & Bistro. All rights reserved.</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================== FACILITY PAGE ======================== -->
+  <section class="page hidden" id="facility">
+    <div class="page-hero">
+      <div class="hero-bg"><div class="hero-grain"></div></div>
+      <div class="page-hero-content">
+        <p class="hero-eyebrow">Our Facility</p>
+        <h1 class="page-hero-title">Fasilitas <em>Premium</em></h1>
+        <p class="page-hero-desc">Dirancang untuk pengalaman bermain terbaik, setiap detail kami perhatikan dengan seksama.</p>
+      </div>
+    </div>
+
+    <!-- FACILITY CARDS
+      Foto: ../assets/facility-xinjue.jpg
+    -->
+    <div class="section">
+      <div class="container">
+        <h2 class="section-title center">Meja Unggulan<br /><em>Berkelas Dunia</em></h2>
+        <div class="facility-grid">
+
+          <div class="facility-card">
+            <div class="facility-img">
+              <img src="../assets/facility-xinjue.jpg" alt="Xinjue Table" loading="lazy" />
+              <div class="facility-img-overlay"></div>
+            </div>
+            <div class="facility-body">
+              <div class="facility-num">01</div>
+              <h3 class="facility-name">Xinjue Table</h3>
+              <p class="facility-desc">Meja billiard premium bermerek Xinjue tersedia di seluruh area Lantai 1. Dirancang untuk kenyamanan bermain maksimal dengan kain berkualitas tinggi dan bantalan presisi.</p>
+              <div class="facility-tags">
+                <span class="ftag">Lantai 1</span>
+                <span class="ftag">All Tables</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-img">
+              <img src="../assets/facility-predator.png" alt="Predator Table" loading="lazy" />
+              <div class="facility-img-overlay"></div>
+            </div>
+            <div class="facility-body">
+              <div class="facility-num">02</div>
+              <h3 class="facility-name">Predator Table</h3>
+              <p class="facility-desc">Satu-satunya meja bermerek Predator eksklusif di Lantai 2 — Meja No. 1. Standar kompetisi internasional dengan performa permukaan kelas dunia.</p>
+              <div class="facility-tags">
+                <span class="ftag">Lantai 2</span>
+                <span class="ftag">Meja No. 1</span>
+                <span class="ftag">Exclusive</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="facility-card">
+            <div class="facility-img">
+              <img src="../assets/facility-aplus.jpg" alt="A+ Billiard Table" loading="lazy" />
+              <div class="facility-img-overlay"></div>
+            </div>
+            <div class="facility-body">
+              <div class="facility-num">03</div>
+              <h3 class="facility-name">A+ Billiard Table</h3>
+              <p class="facility-desc">Meja bermerek A+ Billiard Table tersedia di Lantai 2, Meja No. 2 hingga 11. Performa tinggi dengan harga terjangkau — pilihan favorit pelanggan setia Berlin.</p>
+              <div class="facility-tags">
+                <span class="ftag">Lantai 2</span>
+                <span class="ftag">Meja 2–11</span>
+                <span class="ftag">10 Units</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="section other-facilities">
+      <div class="container">
+        <h2 class="section-title center">Pelengkap<br /><em>Pengalaman Anda</em></h2>
+        <div class="support-grid">
+          <div class="support-card">
+            <div class="support-img">
+              <img src="../assets/facility-cafeteria.jpg" alt="Cafeteria" loading="lazy" />
+              <div class="facility-img-overlay"></div>
+            </div>
+            <div class="support-body">
+              <div class="facility-num">04</div>
+              <h3 class="facility-name">Cafetaria &amp; Bistro</h3>
+              <p class="facility-desc">Area makan dan minum yang nyaman dengan menu variatif. Dilayani langsung ke meja Anda.</p>
+              <div class="facility-tags">
+                <span class="ftag">Table Service</span>
+                <span class="ftag">30+ Menu</span>
+              </div>
+            </div>
+          </div>
+          <div class="support-card">
+            <div class="support-img">
+              <img src="../assets/facility-massage.webp" alt="Massage Chair" loading="lazy" />
+              <div class="facility-img-overlay"></div>
+            </div>
+            <div class="support-body">
+              <div class="facility-num">05</div>
+              <h3 class="facility-name">Kursi Pijat Premium</h3>
+              <p class="facility-desc">Istirahatkan tubuh Anda di sela permainan dengan kursi pijat elektrik berkualitas premium.</p>
+              <div class="facility-tags">
+                <span class="ftag">Full Body</span>
+                <span class="ftag">4 Units</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-tagline">#ASALMAUMAINYAK.</p>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">2024 Berlin Pool & Bistro. All rights reserved.</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================== JOURNEY PAGE ======================== -->
+  <section class="page hidden" id="journey">
+    <div class="page-hero">
+      <div class="hero-bg"><div class="hero-grain"></div></div>
+      <div class="page-hero-content">
+        <p class="hero-eyebrow">Our Journey</p>
+        <h1 class="page-hero-title">Momen <em>Bersejarah</em></h1>
+        <p class="page-hero-desc">Setiap turnamen, setiap momen, setiap cerita, adalah bagian dari kisah Berlin yang terus berlanjut.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <p class="section-eyebrow center">Events &amp; Tournaments</p>
+        <h2 class="section-title center">Cerita di Balik<br /><em>Setiap Meja</em></h2>
+        <div class="journey-grid">
+
+          <div class="journey-card">
+            <div class="video-wrapper">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DAA5w44oW4A/?igsh=bXFqNGptZ2JsNGh2" data-instgrm-version="14" style="width:100%;"></blockquote>
+              <div class="video-fallback">
+                <div class="video-fallback-icon">&#9654;</div>
+                <p>Berlin Grand Opening Tournament 2024</p>
+                <a href="https://www.instagram.com/billiard.berlin?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-ghost-sm">Tonton di Instagram</a>
+              </div>
+            </div>
+            <div class="journey-body">
+              <div class="journey-meta">
+                <span class="journey-date">17 September 2024</span>
+                <span class="journey-tag">Championship</span>
+              </div>
+              <h3 class="journey-title">Berlin Grand Opening Tournament 2024</h3>
+              <p class="journey-desc">Turnamen billiard spesial Grand Opening 2024.</p>
+            </div>
+          </div>
+
+          <div class="journey-card">
+            <div class="video-wrapper">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DNZz_rAyhcM/?igsh=bjR2ZXNtYjR2YTg5" data-instgrm-version="14" style="width:100%;"></blockquote>
+              <div class="video-fallback">
+                <div class="video-fallback-icon">&#9654;</div>
+                <p>1st Anniversary Documentary</p>
+                <a href="https://www.instagram.com/billiard.berlin?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-ghost-sm">Tonton di Instagram</a>
+              </div>
+            </div>
+            <div class="journey-body">
+              <div class="journey-meta">
+                <span class="journey-date">20 Agustus 2025</span>
+                <span class="journey-tag">Special Event</span>
+              </div>
+              <h3 class="journey-title">1st Anniversary Documentary</h3>
+              <p class="journey-desc">Dokumenter khusus yang menghadirkan kenangan indah dari perjalanan Berlin Pool & Bistro selama tahun pertama.</p>
+            </div>
+          </div>
+
+          <div class="journey-card">
+            <div class="video-wrapper">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPbd35EiPxR/?igsh=YmQycDF6dm90cGdu" data-instgrm-version="14" style="width:100%;"></blockquote>
+              <div class="video-fallback">
+                <div class="video-fallback-icon">&#9654;</div>
+                <p>1st Anniversary 9 Ball Tournament</p>
+                <a href="https://www.instagram.com/billiard.berlin?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-ghost-sm">Tonton di Instagram</a>
+              </div>
+            </div>
+            <div class="journey-body">
+              <div class="journey-meta">
+                <span class="journey-date">23 September 2025</span>
+                <span class="journey-tag">1st Anniversary 9 Ball Tournament</span>
+              </div>
+              <h3 class="journey-title">1st Anniversary 9 Ball Tournament</h3>
+              <p class="journey-desc">Turnamen 9 Ball khusus perayaan ulang tahun ke-1 Berlin Pool & Bistro. Dengan prize pool Rp.110.000.000</p>
+            </div>
+          </div>
+
+          <div class="journey-card">
+            <div class="video-wrapper">
+              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DU2UyUfkqul/?igsh=OXBuNHo0dnhnZHlr" data-instgrm-version="14" style="width:100%;"></blockquote>
+              <div class="video-fallback">
+                <div class="video-fallback-icon">&#9654;</div>
+                <p>CEO WARAS 9 Ball Tournament</p>
+                <a href="https://www.instagram.com/billiard.berlin?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-ghost-sm">Tonton di Instagram</a>
+              </div>
+            </div>
+            <div class="journey-body">
+              <div class="journey-meta">
+                <span class="journey-date">13 Februari 2026</span>
+                <span class="journey-tag">CEO WARAS 9 Ball Tournament</span>
+              </div>
+              <h3 class="journey-title">CEO WARAS 9 Ball Tournament</h3>
+              <p class="journey-desc">Turnamen 9 Ball yang diadakan oleh CEO WARAS sebagai perayaan sambutan untuk Tahun Baru Imlek.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="instagram-note">
+      <div class="container">
+        <p>Ikuti perjalanan kami di <a href="https://www.instagram.com/billiard.berlin?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">@billiard.berlin</a></p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-tagline">#ASALMAUMAINYAK</p>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">2024 Berlin Pool & Bistro. All rights reserved.</p>
+      </div>
+    </footer>
+  </section>
+
+  <script async src="//www.instagram.com/embed.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
